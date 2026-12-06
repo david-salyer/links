@@ -38,10 +38,13 @@
 (You may also use the right arrow.)
 - The rightmost button takes you to the last slide.<br>
 (You may also use the down arrow.)
+- If you want to copy the link for the current slide, right click the play button.
 - Once a slide is clicked, the play button turns grey, but it can still be clicked.
 - The undo button below the play button will revert the viewed status to unseen.
-- The trash can button at the top will delete the slide from rotation.
-- If you want to copy the link for the current slide, right click the play button.
+- The trash can button at the top will delete the slide from rotation.<br>
+(You may also use delete/backspace.)
+  - If you want to delete the slide without clicking the play button first, then hold down ctrl/cmd.<br>
+(If you mistakenly deleted a file, press ctrl+z/cmd+z.)
 
 
 ### Formatting a File

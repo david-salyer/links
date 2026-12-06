@@ -231,6 +231,13 @@ body.drag-over {
     display: block !important;
     cursor: pointer;
 }
+
+/* show delete when holding ctrl */
+#delete-top-btn.force-visible {
+    display: block;
+    cursor: pointer;
+}
+
 .button-group>button>span {transform: translateY(2px);}
 #congrats{
     transform: scaleX(-1);

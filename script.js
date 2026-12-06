@@ -26,6 +26,9 @@ const progressTop = document.getElementById("progress-top");
 const progressBottom = document.getElementById("progress-bottom");
 const congrats = document.getElementById("congrats");
 
+const deleteTopBtn = document.getElementById('delete-top-btn');
+const deletedSlidesStack = []; // Stores deleted slides for Ctrl+Z / Cmd+Z
+
 function togglePasteArea() {
     const pasteContainer = document.getElementById('paste-container');
     if (pasteContainer.style.display === 'flex') {
@@ -377,16 +380,37 @@ function resetToInitialState() {
 function removeSlide() {
     if (links.length === 0) return;
 
+    // 1. Save a copy of the slide and its index before deleting
+    deletedSlidesStack.push({
+        slide: { ...links[currentIndex] },
+        index: currentIndex
+    });
+
+    // 2. Perform the deletion
     if (links.length === 1) {
         resetToInitialState();
         return;
     }
-
     links.splice(currentIndex, 1);
-
     if (currentIndex >= links.length) {
         currentIndex = links.length - 1;
     }
+    updateView();
+}
+
+function undoRemoveSlide() {
+    if (deletedSlidesStack.length === 0) return;
+
+    const lastDeleted = deletedSlidesStack.pop();
+    
+    // Restore the slide to its original position (or end of array if out of bounds)
+    const restoreIndex = Math.min(lastDeleted.index, links.length);
+    links.splice(restoreIndex, 0, lastDeleted.slide);
+    currentIndex = restoreIndex;
+
+    // Ensure the carousel UI is visible if resetToInitialState() hid it
+    const counterCenter = document.getElementById('counter-center');
+    if (counterCenter) counterCenter.style.display = ''; 
 
     updateView();
 }
@@ -420,9 +444,21 @@ function downloadProgress() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 }
-        
+
+// 1. Navigation, Delete, and Undo shortcuts
 window.addEventListener("keydown", (event) => {
-    if (event.defaultPrevented || links.length === 0) { return; }
+    if (event.defaultPrevented) { return; }
+
+    // Handle Ctrl+Z / Cmd+Z (works even if links.length === 0)
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.code === "KeyZ") {
+        if (deletedSlidesStack.length > 0) {
+            undoRemoveSlide();
+            event.preventDefault();
+        }
+        return;
+    }
+
+    if (links.length === 0) { return; }
 
     switch (event.code) {
         case "ArrowUp":
@@ -441,9 +477,29 @@ window.addEventListener("keydown", (event) => {
         case "Space":
             openLink();
             break;
+        case "Backspace":
+        case "Delete":
+            // Only trigger if Ctrl/Cmd is held OR current slide is marked as opened
+            if (event.ctrlKey || event.metaKey || links[currentIndex]?.opened) {
+                removeSlide();
+            } else {
+                return;
+            }
+            break;
         default:
             return;
     }
 
     event.preventDefault();
+});
+
+// 2. Ctrl/Cmd visibility toggle for #delete-top-btn
+function updateDeleteBtnVisibility(event) {
+    deleteTopBtn.classList.toggle('force-visible', event.ctrlKey || event.metaKey);
+}
+
+window.addEventListener('keydown', updateDeleteBtnVisibility);
+window.addEventListener('keyup', updateDeleteBtnVisibility);
+window.addEventListener('blur', () => {
+    deleteTopBtn.classList.remove('force-visible');
 });
