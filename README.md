@@ -44,7 +44,7 @@
 - The trash can button at the top will delete the slide from rotation.<br>
 (You may also use delete/backspace.)
   - If you want to delete the slide without clicking the play button first, then hold down ctrl/cmd.<br>
-(If you mistakenly deleted a file, press ctrl+z/cmd+z.)
+(If you mistakenly deleted a slide, press ctrl+z/cmd+z.)
 
 
 ### Formatting a File
