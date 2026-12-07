@@ -24,7 +24,7 @@ If the loaded list contains visited links, the carousel will start on the first 
 The bottom bar also shows this viewing progression.
 - The top right shows how many of the links you have clicked.<br>
 The top bar also shows this clicked progression.
-- The bottom left will let you upload a new file.
+- The bottom left will let you upload a new file.<br>
 (Ctrl/cmd click or right click this icon to edit the current list.)
 - The bottom right will let you download your current progress.
 - The custom link title is in the center.<br>
