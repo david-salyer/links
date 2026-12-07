@@ -53,10 +53,19 @@
                 <button id="next-btn" onclick="changeSlide(1)" title="Next"><span class="material-symbols-outlined icon">fast_forward</span></button>
                 <button id="last-btn" onclick="lastSlide()" title="Last"><span class="material-symbols-outlined icon">last_page</span></button>
             </div>
+
+            <div id="edit-container" style="display: none;">
+                <textarea id="edit-textarea" placeholder="Edit link list here..."></textarea>
+                <div class="edit-actions">
+                    <button class="submit-paste-btn" onclick="handleEditSave()">Save Changes</button>
+                    <button class="cancel-edit-btn" onclick="closeEditArea()">Cancel</button>
+                </div>
+            </div>
         </div>
 
         <!-- Bottom Left/Center/Right Action Icons -->
         <span class="material-symbols-outlined bottom-action" id="reupload-btn" title="Upload Another File" onclick="triggerReupload()">upload</span>
+        <span class="material-symbols-outlined bottom-action" id="edit-btn" title="Edit List" onclick="triggerEdit()">edit</span>
         <span class="material-symbols-outlined bottom-action" id="undo-bottom-btn" title="Mark as Unseen" onclick="markAsUnseen()">undo</span>
         <span class="material-symbols-outlined bottom-action" id="download-btn" title="Download Progress" onclick="downloadProgress()">download</span>
     </div>

@@ -18,15 +18,16 @@
 
 ### How to Use
 
-- Either Upload a .txt from your computer or paste the links manually.
-- If loaded list contains visited links, carousel will start on first unclicked link.
+- Either Upload a .txt from your computer or paste the links manually.<br>
+If the loaded list contains visited links, the carousel will start on the first unclicked link.
 - The top left shows what slide you are viewing.<br>
-(The bottom bar also shows this viewing progression.)
+The bottom bar also shows this viewing progression.
 - The top right shows how many of the links you have clicked.<br>
-(The top bar also shows this clicked progression.)
+The top bar also shows this clicked progression.
 - The bottom left will let you upload a new file.
+(Ctrl/cmd click or right click this icon to edit the current list.)
 - The bottom right will let you download your current progress.
-- Custom link title is in the center.<br>
+- The custom link title is in the center.<br>
 (There is also a fallback to show the domain when no title has been provided.)
 - The leftmost button takes you to the first slide.<br>
 (You may also use the up arrow.)

@@ -26,6 +26,7 @@ const progressTop = document.getElementById("progress-top");
 const progressBottom = document.getElementById("progress-bottom");
 const congrats = document.getElementById("congrats");
 
+const editBtn = document.getElementById('edit-btn');
 const deleteTopBtn = document.getElementById('delete-top-btn');
 const deletedSlidesStack = []; // Stores deleted slides for Ctrl+Z / Cmd+Z
 
@@ -334,6 +335,14 @@ if (openButton) {
     });
 }
 
+if (reuploadBtn) {
+    reuploadBtn.addEventListener('contextmenu', (event) => {
+        if (links.length === 0) return;
+        event.preventDefault();
+        triggerEdit();
+    });
+}
+
 function resetToInitialState() {
     links = [];
     currentIndex = 0;
@@ -352,6 +361,12 @@ function resetToInitialState() {
 
     const pasteContainer = document.getElementById('paste-container');
     if (pasteContainer) pasteContainer.style.display = 'none';
+
+    const editTextarea = document.getElementById('edit-textarea');
+    if (editTextarea) editTextarea.value = '';
+
+    const editContainer = document.getElementById('edit-container');
+    if (editContainer) editContainer.style.display = 'none';
 
     titleElement.textContent = '';
     leftText.textContent = '0/0';
@@ -415,8 +430,8 @@ function undoRemoveSlide() {
     updateView();
 }
 
-function downloadProgress() {
-    if (links.length === 0) return;
+function buildExportContent() {
+    if (links.length === 0) return "";
 
     let fileContent = "";
     if (globalHeaderTitle) {
@@ -434,6 +449,57 @@ function downloadProgress() {
         }
     });
 
+    return fileContent;
+}
+
+function triggerEdit() {
+    if (links.length === 0) return;
+
+    const editContainer = document.getElementById('edit-container');
+    const editTextarea = document.getElementById('edit-textarea');
+    if (!editContainer || !editTextarea) return;
+
+    editTextarea.value = buildExportContent();
+    editContainer.style.display = 'flex';
+    editBtn.classList.remove('force-visible');
+    editBtn.style.display = 'none';
+    editTextarea.focus();
+}
+
+function closeEditArea() {
+    const editContainer = document.getElementById('edit-container');
+    if (editContainer) {
+        editContainer.style.display = 'none';
+    }
+    if (links.length > 0) {
+        editBtn.style.display = '';
+    }
+}
+
+function handleEditSave() {
+    const editTextarea = document.getElementById('edit-textarea');
+    if (!editTextarea) return;
+
+    const updatedText = editTextarea.value;
+    if (!updatedText.trim()) {
+        alert('List cannot be empty.');
+        return;
+    }
+
+    const previousIndex = currentIndex;
+    parseLinkText(updatedText);
+
+    if (links.length > 0) {
+        currentIndex = Math.min(previousIndex, links.length - 1);
+        updateView();
+        closeEditArea();
+    }
+}
+
+function downloadProgress() {
+    if (links.length === 0) return;
+
+    const fileContent = buildExportContent();
     const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -447,6 +513,10 @@ function downloadProgress() {
 
 // 1. Navigation, Delete, and Undo shortcuts
 window.addEventListener("keydown", (event) => {
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'TEXTAREA' || activeTag === 'INPUT') {
+        return;
+    }
     if (event.defaultPrevented) { return; }
 
     // Handle Ctrl+Z / Cmd+Z (works even if links.length === 0)
@@ -496,6 +566,8 @@ window.addEventListener("keydown", (event) => {
 // 2. Ctrl/Cmd visibility toggle for #delete-top-btn
 function updateDeleteBtnVisibility(event) {
     deleteTopBtn.classList.toggle('force-visible', event.ctrlKey || event.metaKey);
+    reuploadBtn.classList.toggle('force-visible', event.ctrlKey || event.metaKey);
+    editBtn.classList.toggle('force-visible', event.ctrlKey || event.metaKey);
 }
 
 window.addEventListener('keydown', updateDeleteBtnVisibility);
