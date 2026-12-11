@@ -40,9 +40,9 @@
 
 ![Last Slide Icon](https://api.iconify.design/ic/outline-last-page.svg?color=%23888888&width=16) The rightmost button takes you to the last slide.<br>![Down Arrow Icon](https://api.iconify.design/ic/outline-arrow-downward.svg?color=%23888888&width=16) (You may also use the down arrow.)
 
-![Last Unseen Icon](https://api.iconify.design/ic/outline-next-plan.svg?color=%23888888&width=16&flip=horizontal) Click the arrow in the circle beneath the previous slide button to go to the last available unseen slide.<br>![Shift Icon](https://api.iconify.design/fluent/keyboard-shift-uppercase-16-regular.svg?color=%23888888&width=16) + [Left Arrow Icon](https://api.iconify.design/ic/baseline-west.svg?color=%23888888&width=16) (You may also use Shift + Left Arrow)
+![Last Unseen Icon](https://api.iconify.design/ic/outline-next-plan.svg?color=%23888888&width=16&flip=horizontal) Click the arrow in the circle beneath the previous slide button to go to the last available unseen slide.<br>![Shift Icon](https://api.iconify.design/fluent/keyboard-shift-uppercase-16-regular.svg?color=%23888888&width=16) + ![Left Arrow Icon](https://api.iconify.design/ic/baseline-west.svg?color=%23888888&width=16) (You may also use Shift + Left Arrow)
 
-![Next Unseen Icon](https://api.iconify.design/ic/outline-next-plan.svg?color=%23888888&width=16) Click the arrow in the circle beneath the next slide button to go to the next available unseen slide.<br>![Shift Icon](https://api.iconify.design/fluent/keyboard-shift-uppercase-16-regular.svg?color=%23888888&width=16) + [Right Arrow Icon](https://api.iconify.design/ic/baseline-east.svg?color=%23888888&width=16) (You may also use Shift + Right Arrow)
+![Next Unseen Icon](https://api.iconify.design/ic/outline-next-plan.svg?color=%23888888&width=16) Click the arrow in the circle beneath the next slide button to go to the next available unseen slide.<br>![Shift Icon](https://api.iconify.design/fluent/keyboard-shift-uppercase-16-regular.svg?color=%23888888&width=16) + ![Right Arrow Icon](https://api.iconify.design/ic/baseline-east.svg?color=%23888888&width=16) (You may also use Shift + Right Arrow)
 
 ![Copy Icon](https://api.iconify.design/ic/outline-file-copy.svg?color=%23888888&width=16) If you want to copy the link for the current slide, right click the play button.
 
