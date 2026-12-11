@@ -16,7 +16,7 @@
 - Download your updated progress
 
 
-### How to Use
+### Controls
 
 ![Upload File Icon](https://api.iconify.design/ic/outline-upload.svg?color=%23888888&width=16) Either Upload a .txt from your computer or paste the links manually.<br>If the loaded list contains visited links, the carousel will start on the first unclicked link.
 
@@ -32,13 +32,17 @@
 
 ![First Slide Icon](https://api.iconify.design/ic/outline-first-page.svg?color=%23888888&width=16) The leftmost button takes you to the first slide.<br>![Up Arrow Icon](https://api.iconify.design/ic/outline-arrow-upward.svg?color=%23888888&width=16) (You may also use the up arrow.)
 
-![Previous Slide Icon](https://api.iconify.design/ic/outline-fast-rewind.svg?color=%23888888&width=16) The second button will take you to the previous slide.<br>![ Left Arrow Icon ](https://api.iconify.design/ic/baseline-west.svg?color=%23888888&width=16) (You may also use the left arrow.)
+![Previous Slide Icon](https://api.iconify.design/ic/outline-fast-rewind.svg?color=%23888888&width=16) The second button will take you to the previous slide.<br>![Left Arrow Icon](https://api.iconify.design/ic/baseline-west.svg?color=%23888888&width=16) (You may also use the left arrow.)
 
-![Open Slide Icon](https://api.iconify.design/ic/outline-play-arrow.svg?color=%23888888&width=16) The center button will open the link for that slide.<br>![Enter Key Icon](https://api.iconify.design/ic/outline-keyboard-return.svg?color=%23888888&width=16) ![Space Bar Icon](https://api.iconify.design/ic/outline-space-bar.svg?color=%23888888&width=16) (You may also use the enter key or spacebar.)
+![Open Slide Icon](https://api.iconify.design/ic/outline-play-arrow.svg?color=%23888888&width=16) The center button will open the link for that slide.<br>![Enter Key Icon](https://api.iconify.design/ic/outline-keyboard-return.svg?color=%23888888&width=16) / ![Space Bar Icon](https://api.iconify.design/ic/outline-space-bar.svg?color=%23888888&width=16) (You may also use the enter key or spacebar.)
 
 ![Next Slide Icon](https://api.iconify.design/ic/outline-fast-forward.svg?color=%23888888&width=16) The fourth button will take you to the next slide.<br>![Right Arrow Icon](https://api.iconify.design/ic/baseline-east.svg?color=%23888888&width=16) (You may also use the right arrow.)
 
 ![Last Slide Icon](https://api.iconify.design/ic/outline-last-page.svg?color=%23888888&width=16) The rightmost button takes you to the last slide.<br>![Down Arrow Icon](https://api.iconify.design/ic/outline-arrow-downward.svg?color=%23888888&width=16) (You may also use the down arrow.)
+
+![Last Unseen Icon](https://api.iconify.design/ic/outline-next-plan.svg?color=%23888888&width=16&flip=horizontal) Click the arrow in the circle beneath the previous slide button to go to the last available unseen slide.<br>![Shift Icon](https://api.iconify.design/fluent/keyboard-shift-uppercase-16-regular.svg?color=%23888888&width=16) + [Left Arrow Icon](https://api.iconify.design/ic/baseline-west.svg?color=%23888888&width=16) (You may also use Shift + Left Arrow)
+
+![Next Unseen Icon](https://api.iconify.design/ic/outline-next-plan.svg?color=%23888888&width=16) Click the arrow in the circle beneath the next slide button to go to the next available unseen slide.<br>![Shift Icon](https://api.iconify.design/fluent/keyboard-shift-uppercase-16-regular.svg?color=%23888888&width=16) + [Right Arrow Icon](https://api.iconify.design/ic/baseline-east.svg?color=%23888888&width=16) (You may also use Shift + Right Arrow)
 
 ![Copy Icon](https://api.iconify.design/ic/outline-file-copy.svg?color=%23888888&width=16) If you want to copy the link for the current slide, right click the play button.
 

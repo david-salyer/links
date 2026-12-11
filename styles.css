@@ -236,12 +236,25 @@ textarea {
     color: #333;
     transition: 0.3s ease;
 }
+.bottom-action.disabled,
+.bottom-action.disabled:hover {
+    color: #cccccc;
+    cursor: not-allowed;
+}
 #reupload-btn,#edit-btn {left: 15px;}
 #edit-btn {display:none;}
+#prev-unseen-btn {
+    left: calc(50% - 64px);
+    transform: translateX(-50%) translateY(5px) scaleX(-1);
+}
 #undo-bottom-btn {
     left: 50%;
     transform: translateX(-50%) translateY(5px);
     display: none;
+}
+#next-unseen-btn {
+    left: calc(50% + 64px);
+    transform: translateX(-50%) translateY(5px);
 }
 #delete-top-btn {
     display: none;

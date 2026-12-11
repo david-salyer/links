@@ -11,6 +11,8 @@ const counterLeft = document.getElementById("counter-left");
 const counterCenter = document.getElementById("counter-center");
 const counterRight = document.getElementById("counter-right");
 const reuploadBtn = document.getElementById("reupload-btn");
+const prevUnseenBtn = document.getElementById("prev-unseen-btn");
+const nextUnseenBtn = document.getElementById("next-unseen-btn");
 const downloadBtn = document.getElementById("download-btn");
 
 const titleElement = document.getElementById("link-title");
@@ -199,6 +201,8 @@ function parseLinkText(text) {
     counterCenter.style.display = 'block';
     counterRight.style.display = 'block';
     reuploadBtn.style.display = 'block';
+    prevUnseenBtn.style.display = 'block';
+    nextUnseenBtn.style.display = 'block';
     downloadBtn.style.display = 'block';
 
     updateView();
@@ -222,6 +226,15 @@ function updateView() {
     nextButton.disabled = currentIndex >= links.length - 1;
     lastButton.disabled = currentIndex >= links.length - 1;
 
+    const hasPrevUnseen = findPrevUnseenIndex() !== -1;
+    const hasNextUnseen = findNextUnseenIndex() !== -1;
+    if (prevUnseenBtn) {
+        prevUnseenBtn.classList.toggle('disabled', !hasPrevUnseen);
+    }
+    if (nextUnseenBtn) {
+        nextUnseenBtn.classList.toggle('disabled', !hasNextUnseen);
+    }
+
     if (links.length > 0 && currentLink.opened) {
         openButton.classList.add("greyed");
     } else {
@@ -229,6 +242,9 @@ function updateView() {
     }
 
     const totalLinks = links.length;
+    if (deleteTopBtn) {
+        deleteTopBtn.textContent = totalLinks === 1 ? 'eject' : 'delete';
+    }
     const currentSlideNum = totalLinks > 0 ? currentIndex + 1 : 0;
     leftText.textContent = `${currentSlideNum}/${totalLinks}`;
             
@@ -252,6 +268,40 @@ function updateView() {
     } else {
         congrats.style.display = "";
     }
+}
+
+function findPrevUnseenIndex() {
+    for (let i = currentIndex - 1; i >= 0; i--) {
+        if (!links[i].opened) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+function findNextUnseenIndex() {
+    for (let i = currentIndex + 1; i < links.length; i++) {
+        if (!links[i].opened) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+function prevUnseenSlide() {
+    if (links.length === 0) return;
+    const targetIndex = findPrevUnseenIndex();
+    if (targetIndex === -1) return;
+    currentIndex = targetIndex;
+    updateView();
+}
+
+function nextUnseenSlide() {
+    if (links.length === 0) return;
+    const targetIndex = findNextUnseenIndex();
+    if (targetIndex === -1) return;
+    currentIndex = targetIndex;
+    updateView();
 }
 
 function changeSlide(direction) {
@@ -374,12 +424,17 @@ function resetToInitialState() {
     progressTop.style.width = '0%';
     progressBottom.style.width = '0%';
     congrats.style.display = '';
+    if (deleteTopBtn) {
+        deleteTopBtn.textContent = 'delete';
+    }
 
     openButton.classList.remove('greyed');
     firstButton.disabled = true;
     prevButton.disabled = true;
     nextButton.disabled = true;
     lastButton.disabled = true;
+    if (prevUnseenBtn) prevUnseenBtn.classList.add('disabled');
+    if (nextUnseenBtn) nextUnseenBtn.classList.add('disabled');
 
     carouselScreen.style.display = 'none';
     trackTop.style.display = 'none';
@@ -388,7 +443,13 @@ function resetToInitialState() {
     counterCenter.style.display = 'none';
     counterRight.style.display = 'none';
     reuploadBtn.style.display = 'none';
+    prevUnseenBtn.style.display = 'none';
+    nextUnseenBtn.style.display = 'none';
     downloadBtn.style.display = 'none';
+    deleteTopBtn.classList.remove('force-visible');
+    reuploadBtn.classList.remove('force-visible');
+    editBtn.classList.remove('force-visible');
+    editBtn.style.display = '';
     uploadScreen.style.display = 'block';
 }
 
@@ -538,10 +599,18 @@ window.addEventListener("keydown", (event) => {
             lastSlide();
             break;
         case "ArrowLeft":
-            changeSlide(-1);
+            if (event.shiftKey) {
+                prevUnseenSlide();
+            } else {
+                changeSlide(-1);
+            }
             break;
         case "ArrowRight":
-            changeSlide(1);
+            if (event.shiftKey) {
+                nextUnseenSlide();
+            } else {
+                changeSlide(1);
+            }
             break;
         case "Enter":
         case "Space":
@@ -565,13 +634,16 @@ window.addEventListener("keydown", (event) => {
 
 // 2. Ctrl/Cmd visibility toggle for #delete-top-btn
 function updateDeleteBtnVisibility(event) {
-    deleteTopBtn.classList.toggle('force-visible', event.ctrlKey || event.metaKey);
-    reuploadBtn.classList.toggle('force-visible', event.ctrlKey || event.metaKey);
-    editBtn.classList.toggle('force-visible', event.ctrlKey || event.metaKey);
+    const show = links.length > 0 && carouselScreen.style.display !== 'none' && (event.ctrlKey || event.metaKey);
+    deleteTopBtn.classList.toggle('force-visible', show);
+    reuploadBtn.classList.toggle('force-visible', show);
+    editBtn.classList.toggle('force-visible', show);
 }
 
 window.addEventListener('keydown', updateDeleteBtnVisibility);
 window.addEventListener('keyup', updateDeleteBtnVisibility);
 window.addEventListener('blur', () => {
     deleteTopBtn.classList.remove('force-visible');
+    reuploadBtn.classList.remove('force-visible');
+    editBtn.classList.remove('force-visible');
 });
