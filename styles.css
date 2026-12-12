@@ -247,7 +247,8 @@ textarea {
     left: calc(50% - 64px);
     transform: translateX(-50%) translateY(5px) scaleX(-1);
 }
-#undo-bottom-btn {
+#undo-bottom-btn,
+#mark-seen-bottom-btn {
     left: 50%;
     transform: translateX(-50%) translateY(5px);
     display: none;
@@ -263,7 +264,8 @@ textarea {
     right: 0;
     margin: auto;
 }
-#download-btn {right: 15px;}
+#download-btn,#copy-btn {right: 15px;}
+#copy-btn {display: none;}
         
 /* Drag and Drop Over Effect */
 body.drag-over {
@@ -276,13 +278,16 @@ body.drag-over {
     cursor: pointer;
 }
 
-/* show delete when holding ctrl */
+/* show secondary actions when holding shift */
 #delete-top-btn.force-visible,
-#edit-btn.force-visible {
+#edit-btn.force-visible,
+#copy-btn.force-visible,
+#main-container:has(#carousel-screen #open-btn:not(.greyed)) #mark-seen-bottom-btn.force-visible {
     display: block;
     cursor: pointer;
 }
-#reupload-btn.force-visible {
+#reupload-btn.force-visible,
+#download-btn.force-visible {
     display: none!important;
 }
 

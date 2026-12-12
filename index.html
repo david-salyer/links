@@ -47,11 +47,11 @@
         <div id="carousel-screen" style="display: none;">
             <h2 id="link-title">Loading...</h2>
             <div class="button-group">
-                <button id="first-btn" onclick="firstSlide()" title="First"><span class="material-symbols-outlined icon">first_page</span></button>
-                <button id="prev-btn" onclick="changeSlide(-1)" title="Previous"><span class="material-symbols-outlined icon">fast_rewind</span></button>
+                <button id="first-btn" onclick="firstSlide()" title="First Slide"><span class="material-symbols-outlined icon">first_page</span></button>
+                <button id="prev-btn" onclick="changeSlide(-1)" title="Previous Slide"><span class="material-symbols-outlined icon">fast_rewind</span></button>
                 <button id="open-btn" onclick="openLink()" title="Open Link"><span class="material-symbols-outlined icon">play_arrow</span></button>
-                <button id="next-btn" onclick="changeSlide(1)" title="Next"><span class="material-symbols-outlined icon">fast_forward</span></button>
-                <button id="last-btn" onclick="lastSlide()" title="Last"><span class="material-symbols-outlined icon">last_page</span></button>
+                <button id="next-btn" onclick="changeSlide(1)" title="Next Slide"><span class="material-symbols-outlined icon">fast_forward</span></button>
+                <button id="last-btn" onclick="lastSlide()" title="Last Slide"><span class="material-symbols-outlined icon">last_page</span></button>
             </div>
 
             <div id="edit-container" style="display: none;">
@@ -68,8 +68,10 @@
         <span class="material-symbols-outlined bottom-action" id="edit-btn" title="Edit List" onclick="triggerEdit()">edit</span>
         <span class="material-symbols-outlined bottom-action" id="prev-unseen-btn" title="Last Unseen Slide" onclick="prevUnseenSlide()">next_plan</span>
         <span class="material-symbols-outlined bottom-action" id="undo-bottom-btn" title="Mark as Unseen" onclick="markAsUnseen()">undo</span>
+        <span class="material-symbols-outlined bottom-action" id="mark-seen-bottom-btn" title="Mark as Seen" onclick="markAsSeen()">visibility</span>
         <span class="material-symbols-outlined bottom-action" id="next-unseen-btn" title="Next Unseen Slide" onclick="nextUnseenSlide()">next_plan</span>
         <span class="material-symbols-outlined bottom-action" id="download-btn" title="Download Progress" onclick="downloadProgress()">download</span>
+        <span class="material-symbols-outlined bottom-action" id="copy-btn" title="Copy Current Link to Clipboard" onclick="copyCurrentLink()">file_copy</span>
     </div>
 
     <!-- Hidden file input for re-uploading -->

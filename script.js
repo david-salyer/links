@@ -29,7 +29,9 @@ const progressBottom = document.getElementById("progress-bottom");
 const congrats = document.getElementById("congrats");
 
 const editBtn = document.getElementById('edit-btn');
+const copyBtn = document.getElementById('copy-btn');
 const deleteTopBtn = document.getElementById('delete-top-btn');
+const markSeenBtn = document.getElementById('mark-seen-bottom-btn');
 const deletedSlidesStack = []; // Stores deleted slides for Ctrl+Z / Cmd+Z
 
 function togglePasteArea() {
@@ -331,6 +333,12 @@ function openLink() {
     updateView();
 }
 
+function markAsSeen() {
+    if (links.length === 0) return;
+    links[currentIndex].opened = true;
+    updateView();
+}
+
 function markAsUnseen() {
     if (links.length === 0) return;
     links[currentIndex].opened = false;
@@ -367,22 +375,17 @@ function showCopyAlert() {
     }, 750);
 }
 
-if (openButton) {
-    openButton.addEventListener('contextmenu', async (event) => {
-        if (openButton.disabled) return;
+async function copyCurrentLink() {
+    const urlToCopy = getCurrentUrlToCopy();
+    if (!urlToCopy) return;
 
-        const urlToCopy = getCurrentUrlToCopy();
-        if (!urlToCopy) return;
+    showCopyAlert();
 
-        event.preventDefault();
-        showCopyAlert();
-
-        try {
-            await navigator.clipboard.writeText(urlToCopy);
-        } catch (err) {
-            console.error('Clipboard copy failed:', err);
-        }
-    });
+    try {
+        await navigator.clipboard.writeText(urlToCopy);
+    } catch (err) {
+        console.error('Clipboard copy failed:', err);
+    }
 }
 
 if (reuploadBtn) {
@@ -390,6 +393,14 @@ if (reuploadBtn) {
         if (links.length === 0) return;
         event.preventDefault();
         triggerEdit();
+    });
+}
+
+if (downloadBtn) {
+    downloadBtn.addEventListener('contextmenu', (event) => {
+        if (links.length === 0) return;
+        event.preventDefault();
+        copyCurrentLink();
     });
 }
 
@@ -449,6 +460,9 @@ function resetToInitialState() {
     deleteTopBtn.classList.remove('force-visible');
     reuploadBtn.classList.remove('force-visible');
     editBtn.classList.remove('force-visible');
+    markSeenBtn.classList.remove('force-visible');
+    downloadBtn.classList.remove('force-visible');
+    copyBtn.classList.remove('force-visible');
     editBtn.style.display = '';
     uploadScreen.style.display = 'block';
 }
@@ -614,12 +628,22 @@ window.addEventListener("keydown", (event) => {
             break;
         case "Enter":
         case "Space":
-            openLink();
+            if (event.shiftKey) {
+                if (!event.repeat) {
+                    if (links[currentIndex]?.opened) {
+                        markAsUnseen();
+                    } else {
+                        markAsSeen();
+                    }
+                }
+            } else {
+                openLink();
+            }
             break;
         case "Backspace":
         case "Delete":
-            // Only trigger if Ctrl/Cmd is held OR current slide is marked as opened
-            if (event.ctrlKey || event.metaKey || links[currentIndex]?.opened) {
+            // Only trigger if Shift is held OR current slide is marked as opened
+            if (event.shiftKey || links[currentIndex]?.opened) {
                 removeSlide();
             } else {
                 return;
@@ -632,18 +656,26 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
 });
 
-// 2. Ctrl/Cmd visibility toggle for #delete-top-btn
-function updateDeleteBtnVisibility(event) {
-    const show = links.length > 0 && carouselScreen.style.display !== 'none' && (event.ctrlKey || event.metaKey);
+// 2. Shift visibility toggle for secondary action buttons
+function updateShiftActionsVisibility(event) {
+    const activeTag = document.activeElement?.tagName;
+    const isTyping = activeTag === 'TEXTAREA' || activeTag === 'INPUT';
+    const show = !isTyping && links.length > 0 && carouselScreen.style.display !== 'none' && event.shiftKey;
     deleteTopBtn.classList.toggle('force-visible', show);
     reuploadBtn.classList.toggle('force-visible', show);
     editBtn.classList.toggle('force-visible', show);
+    markSeenBtn.classList.toggle('force-visible', show);
+    downloadBtn.classList.toggle('force-visible', show);
+    copyBtn.classList.toggle('force-visible', show);
 }
 
-window.addEventListener('keydown', updateDeleteBtnVisibility);
-window.addEventListener('keyup', updateDeleteBtnVisibility);
+window.addEventListener('keydown', updateShiftActionsVisibility);
+window.addEventListener('keyup', updateShiftActionsVisibility);
 window.addEventListener('blur', () => {
     deleteTopBtn.classList.remove('force-visible');
     reuploadBtn.classList.remove('force-visible');
     editBtn.classList.remove('force-visible');
+    markSeenBtn.classList.remove('force-visible');
+    downloadBtn.classList.remove('force-visible');
+    copyBtn.classList.remove('force-visible');
 });

@@ -7,12 +7,30 @@ Link 2
 Optional Second Line
 https://example.com
 
+Link 3\nOptional Second Line
+https://example.com
+
 X Marked as Read
 https://example.com
 
-https://example.com
+https://test.example.com
 
 X https://example.com
 
+Xhttps://example.com
+
 Another Viewed Link X
+https://example.com
+
+X A viewed link
+with two lines of text
+https://example.com
+
+Another viewed link
+with two lines of text X
+https://example.com
+
+X 
+Yet another viewed link
+with two lines of text
 https://example.com
